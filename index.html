@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>许硕 (Shuo Xu) · Personal Homepage</title>
+  <meta name="description" content="Personal homepage of Shuo Xu (许硕), Algorithm Engineer at Hefei Meyer Optoelectronic Technology INC. and Ph.D. from INET, Tsinghua University. Research on X-ray imaging, image reconstruction, radiation field calculation, and machine learning.">
+  <meta name="theme-color" content="#F6F5F0">
+  <meta property="og:title" content="许硕 (Shuo Xu) · Personal Homepage">
+  <meta property="og:description" content="Algorithm Engineer at Hefei Meyer Optoelectronic Technology INC. · Ph.D., INET, Tsinghua University · X-ray imaging, CT reconstruction, radiation field calculation, and deep learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xushuo0629.github.io/">
+  <meta property="og:image" content="https://xushuo0629.github.io/assets/images/profile-960.jpg">
+  <link rel="canonical" href="https://xushuo0629.github.io/">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+      <a class="brand" href="#top" aria-label="Shuo Xu — back to top">
+        <span class="brand-mark" aria-hidden="true">许</span>
+        <span class="brand-text"><strong>Shuo Xu.</strong><small>许硕</small></span>
+      </a>
+      <ul class="nav-links" id="primary-menu">
+        <li><a href="#about"><span class="nav-index" aria-hidden="true">01</span>About</a></li>
+        <li><a href="#research"><span class="nav-index" aria-hidden="true">02</span>Research</a></li>
+        <li><a href="#experience"><span class="nav-index" aria-hidden="true">03</span>Experience</a></li>
+        <li><a href="#publications"><span class="nav-index" aria-hidden="true">04</span>Publications</a></li>
+        <li><a href="#contact"><span class="nav-index" aria-hidden="true">05</span>Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-blueprint" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-meta reveal">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Dr. Xu · Algorithm Engineer</p>
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Hefei, Anhui, China · X-ray Imaging &amp; Deep Learning</p>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="hero-greeting">Hello, I'm <strong>Shuo</strong>.<span class="hero-alias" lang="zh-CN">许硕</span></p>
+            <h1 id="hero-title">
+              <span class="name-zh" lang="zh-CN">许硕</span>
+              <span class="name-en">Shuo Xu</span>
+            </h1>
+            <p class="hero-role">
+              Algorithm Engineer at <strong>Hefei Meyer Optoelectronic Technology INC.</strong><br>
+              Ph.D., Institute of Nuclear and New Energy Technology (INET), Tsinghua University
+            </p>
+            <p class="hero-lead">
+              Exploring the intersection of X-ray physics, radiation transport, and deep learning —
+              from image reconstruction and denoising to radiation field calculation.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#publications">Explore Publications <span class="btn-arrow" aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="#contact">Contact &amp; Links</a>
+            </div>
+            <ul class="hero-links" aria-label="Quick links">
+              <li><a href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=bNgS5LIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+              <li><a href="https://orcid.org/0009-0001-2827-3858" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+              <li><a href="https://github.com/xushuo0629" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="mailto:xu-s19@tsinghua.org.cn">Email</a></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="portrait-wrap" data-tilt>
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <div class="portrait-frame">
+                <div class="frame-top">
+                  <span>FIG. 01 · PROFILE</span>
+                  <span>TSINGHUA / INET</span>
+                </div>
+                <figure class="portrait-card">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/profile-480.webp 480w, assets/images/profile-960.webp 960w" sizes="(max-width: 900px) 88vw, 420px">
+                    <img src="assets/images/profile-960.jpg" srcset="assets/images/profile-480.jpg 480w, assets/images/profile-960.jpg 960w" sizes="(max-width: 900px) 88vw, 420px" width="960" height="960" alt="Graduation photo of Shuo Xu (许硕) at Tsinghua University" loading="eager" fetchpriority="high">
+                  </picture>
+                  <figcaption class="portrait-caption">
+                    <span>Dr. Xu</span>
+                    <span lang="zh-CN">许硕</span>
+                  </figcaption>
+                </figure>
+                <div class="frame-bottom">
+                  <span>X-RAY IMAGING</span>
+                  <span>CT RECONSTRUCTION</span>
+                  <span>DEEP LEARNING</span>
+                </div>
+              </div>
+              <span class="float-chip chip-1">X-ray Imaging</span>
+              <span class="float-chip chip-2">CT Reconstruction</span>
+              <span class="float-chip chip-3">Deep Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-foot">
+        <p>Ph.D. · INET, Tsinghua University</p>
+        <p class="hero-foot-tags">X-RAY IMAGING<span>/</span>CT RECONSTRUCTION<span>/</span>DEEP LEARNING</p>
+        <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
+          <span>Scroll</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="section-copy reveal">
+          <p class="section-kicker">01 / About</p>
+          <h2>Hello, I'm Shuo.</h2>
+          <p class="lead">
+            I am a Ph.D. graduate of the
+            <a href="https://www.inet.tsinghua.edu.cn/index.htm" target="_blank" rel="noopener noreferrer">Institute of Nuclear and New Energy Technology (INET)</a>
+            at
+            <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer">Tsinghua University</a>,
+            where I was advised by
+            <a href="https://baike.baidu.com/item/%E5%90%91%E6%96%B0%E7%A8%8B/49798479?fr=aladdin" target="_blank" rel="noopener noreferrer">Xincheng Xiang</a>
+            and
+            <a href="https://www.inet.tsinghua.edu.cn/szdw/zjzc.htm" target="_blank" rel="noopener noreferrer">Yuewen Sun</a>.
+          </p>
+          <p>
+            I am currently an Algorithm Engineer at Hefei Meyer Optoelectronic Technology INC. in Hefei, Anhui, China.
+            My research focuses on X-ray imaging and image reconstruction, radiation field calculation, and machine
+            learning for image analysis.
+          </p>
+        </div>
+
+        <aside class="fact-card glass reveal" aria-label="Profile details">
+          <div class="fact-row">
+            <span class="fact-label">Email</span>
+            <a href="mailto:xu-s19@tsinghua.org.cn">xu-s19@tsinghua.org.cn</a>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Enterprise</span>
+            <span>Hefei Meyer Optoelectronic Technology INC.</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Location</span>
+            <span>Hefei, Anhui, China</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Education</span>
+            <span>INET 501, Tsinghua University</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Languages</span>
+            <span>Chinese, English</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">02 / Research</p>
+          <h2>Research Interests</h2>
+          <p class="section-subtitle">Three connected threads across physics, imaging, and learning.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card glass reveal">
+            <div class="research-top">
+              <div class="research-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="3.5" width="20" height="25" rx="4"/>
+                  <circle cx="16" cy="16" r="5.2"/>
+                  <path d="M16 8.5v2.5M16 21v2.5M8.5 16H11M21 16h2.5"/>
+                </svg>
+              </div>
+              <span class="research-index" aria-hidden="true">01</span>
+            </div>
+            <h3>X-ray Imaging &amp; Reconstruction</h3>
+            <p>X-ray imaging, radiography, and image reconstruction.</p>
+          </article>
+          <article class="research-card glass reveal">
+            <div class="research-top">
+              <div class="research-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="16" cy="16" r="2.2"/>
+                  <ellipse cx="16" cy="16" rx="12" ry="5"/>
+                  <ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(60 16 16)"/>
+                  <ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-60 16 16)"/>
+                </svg>
+              </div>
+              <span class="research-index" aria-hidden="true">02</span>
+            </div>
+            <h3>Radiation Field &amp; Inverse Methods</h3>
+            <p>Radiation field calculation, radiation source inversion, and inverse methods.</p>
+          </article>
+          <article class="research-card glass reveal">
+            <div class="research-top">
+              <div class="research-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="8" r="2.4"/>
+                  <circle cx="24" cy="10" r="2.4"/>
+                  <circle cx="12" cy="24" r="2.4"/>
+                  <circle cx="24" cy="22" r="2.4"/>
+                  <path d="M10.1 9.1l11.8.9M9.3 10.1l2.1 11.8M14.2 23.3l7.7-1M22.9 12.2l.9 7.5"/>
+                </svg>
+              </div>
+              <span class="research-index" aria-hidden="true">03</span>
+            </div>
+            <h3>Machine Learning &amp; Imaging</h3>
+            <p>Machine learning, deep learning, image segmentation, and image denoising.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">03 / Experience</p>
+          <h2>Education &amp; Work</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-date">2024.07 — Present</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <span class="timeline-tag">Work</span>
+              <h3>Algorithm Engineer</h3>
+              <p class="timeline-org">Hefei Meyer Optoelectronic Technology INC.</p>
+              <p class="timeline-place">Hefei, Anhui, China</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-date">2019.08 — 2024.06</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <span class="timeline-tag">Ph.D.</span>
+              <h3>Tsinghua University</h3>
+              <p class="timeline-org">Institute of Nuclear and New Energy Technology (INET)</p>
+              <p class="timeline-place">Beijing, China · Advisors: Xincheng Xiang, Yuewen Sun</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-date">2015.08 — 2019.06</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <span class="timeline-tag">Bachelor</span>
+              <h3>Xi'an Jiaotong University</h3>
+              <p class="timeline-org">Bachelor's degree</p>
+              <p class="timeline-place">Xi'an, China</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">04 / Publications &amp; Patents</p>
+          <h2>Publications &amp; Patents</h2>
+          <p class="section-subtitle">Articles, conference papers, patents, and preprints — during Tsinghua University and Hefei Meyer Optoelectronic Technology INC.</p>
+        </div>
+
+        <div class="pub-toolbar reveal">
+          <p class="pub-count" id="pub-count" aria-live="polite">27 entries</p>
+          <div class="pub-filters" id="pub-filters" role="group" aria-label="Filter publications by type" hidden>
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="article" aria-pressed="false">Articles</button>
+            <button type="button" class="filter-btn" data-filter="conference" aria-pressed="false">Conferences</button>
+            <button type="button" class="filter-btn" data-filter="patent" aria-pressed="false">Patents</button>
+            <button type="button" class="filter-btn" data-filter="preprint" aria-pressed="false">Preprints</button>
+          </div>
+        </div>
+
+        <section class="pub-group reveal" data-group="tsinghua" aria-labelledby="group-tsinghua">
+          <div class="pub-group-head">
+            <h3 id="group-tsinghua">During Tsinghua University</h3>
+            <span class="pub-group-count" data-group-count="tsinghua">18</span>
+          </div>
+          <div class="pub-list">
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 1">1</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation"><strong>Xu, S.</strong>; Zhang, Y.; Li, H.; Kong, Z.; Xiang, X.; Cheng, X.; Liu, S. Deep Learning-Based Denoising in Brain Tumor CHO PET: Comparison with Traditional Approaches. <em>Appl. Sci.</em> 2022, 12, 5187. <a href="https://doi.org/10.3390/app12105187" target="_blank" rel="noopener noreferrer">doi:10.3390/app12105187</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 2">2</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Zongyang L, Huajian C, Kun H, Fangfang F, Lian C, <strong>Shuo X</strong>. Investigation on the effect of low aspect ratio on heat transfer characteristics for light metallic layer. <em>Progress in Nuclear Energy</em>, 2021, 136: 103732. <a href="https://doi.org/10.1016/j.pnucene.2021.103732" target="_blank" rel="noopener noreferrer">doi:10.1016/j.pnucene.2021.103732</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 3">3</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">ShiBo Jiang, YueWen Sun, <strong>Shuo Xu</strong>, HuaXia Zhang, ZhiFang Wu*. Semi-Supervised Segmentation of Metal-Artifact Contaminated Industrial CT Images Using Improved CycleGAN. <em>Journal of X-Ray Science and Technology</em>, 2024, 32(2): 271–283. <a href="https://journals.sagepub.com/doi/10.3233/XST-230233" target="_blank" rel="noopener noreferrer">doi:10.3233/XST-230233</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="preprint">
+              <span class="pub-num" aria-label="Entry 4">4</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-preprint">Preprint</span></div>
+                <p class="pub-citation"><strong>Shuo X</strong>; Yuewen S; Zehuan Z; Zhizheng Z; Gang C; Peng T; Xincheng X. <a href="https://github.com/xushuo0629/XSformer" target="_blank" rel="noopener noreferrer"><strong>XSformer</strong></a>: A Deep-Learning-Based Method for Calculating the γ-Ray Build-Up Factor for Multilayer Shields. <em>Preprint</em> (arXiv to be posted) · <a href="https://github.com/xushuo0629/XSformer" target="_blank" rel="noopener noreferrer">Open-source code on GitHub</a>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 5">5</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">李伟伟, 王立强, 郑健, <strong>许硕</strong>. 圆柱法测量X射线管焦点尺寸的研究. <em>原子能科学技术</em>, 2022: 1–10 (2022-05-22). <a href="http://kns.cnki.net/kcms/detail/11.2044.TL.20220324.1843.002.html" target="_blank" rel="noopener noreferrer">CNKI</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 6">6</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">李伟伟, 王立强, <strong>许硕</strong>, 郑健. X射线管灯丝参数及其温度分布计算的研究. <em>真空电子技术</em> (2022-05-24).</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference">
+              <span class="pub-num" aria-label="Entry 7">7</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation"><strong>Shuo X</strong>; Gang C; Weiwei L; Xincheng X. A Physics-Driven X-ray Image Data Augmentation Method for Automated Threat Detection in Nuclear Facility Entrancement. <em>Proceedings of the 29th International Conference on Nuclear Engineering (ICONE 2022)</em>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference">
+              <span class="pub-num" aria-label="Entry 8">8</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation">Jiahua C; Zhentao W; <strong>Shuo X</strong>. Simulation Research on the New Electrode Structure of Ionization Chamber Detector. <em>Proceedings of the 29th International Conference on Nuclear Engineering (ICONE 2022)</em>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference">
+              <span class="pub-num" aria-label="Entry 9">9</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation">Yuchen Z; <strong>Shuo X</strong>; Xincheng X. Measurement of Two-Phase Flow: Static CT System Based on Carbon Nanotubes. <em>Proceedings of the 29th International Conference on Nuclear Engineering (ICONE 2022)</em>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference">
+              <span class="pub-num" aria-label="Entry 10">10</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation">G. Chen, <strong>S. Xu</strong>, T. Zeng, Y. Sun, X. Xiang. Research and Development Volume Detection System for Graphite and Carbon Components Based on Electron Linear Accelerator. <em>2023 IEEE Nuclear Science Symposium, Medical Imaging Conference and Room Temperature Semiconductor Detector Conference</em>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference">
+              <span class="pub-num" aria-label="Entry 11">11</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation">Jintao Fu, Renjie Liu, Yuewen Sun, Tianchen Zeng, Haoyu Liu, <strong>Shuo Xu</strong>, Peng Cong. Research on intelligent detection of defects in HTR-PM graphite and carbon components based on deep learning. <em>Proceedings of the 30th International Conference on Nuclear Engineering (ICONE 2023)</em>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference">
+              <span class="pub-num" aria-label="Entry 12">12</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation">Tianchen Zeng, Yuewen Sun, Renjie Liu, Haoyu Liu, <strong>Shuo Xu</strong>, Gang Chen, Jintao Fu, Peng Cong. Monte Carlo-Based Scatter Correction Method for CT Non-Destructive Detection of Carbon/Graphite Bricks in HTGR. <em>Proceedings of the 30th International Conference on Nuclear Engineering (ICONE 2023)</em>.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 13">13</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">姜世博, 孙跃文, <strong>许硕</strong>, 吴志芳. 基于生成对抗网络的工业CT图像金属伪影校正方法. <em>哈尔滨工程大学学报</em>, 2022, 43(12): 1766–1771. <span class="pub-note">会议后推荐至期刊</span></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="conference" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 14">14</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-conference">Conference</span></div>
+                <p class="pub-citation">姜世博, 孙跃文, <strong>许硕</strong>, 吴志芳. 基于生成对抗网络的工业CT图像金属伪影校正方法. <em>中国核学会青年论坛暨2022中国核科学与技术博士生论坛</em>, 2023. <span class="pub-award">会议最佳论文奖</span></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="patent" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 15">15</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-patent">Patent</span></div>
+                <p class="pub-citation"><strong>许硕</strong>, 孙跃文, 丛鹏, 童建民, 向新程. 图像处理方法、装置、设备、存储介质和计算机程序产品: 中国, 202210322761.3 [P]. 2022-03-30.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="patent" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 16">16</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-patent">Patent</span></div>
+                <p class="pub-citation">张清明, <strong>许硕</strong>, 陈斐, 危光友, 邵壮. 一种中子剂量当量率仪的优化设计方法: 中国, 201811618609.X [P]. 2018-12-28.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="patent" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 17">17</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-patent">Patent</span></div>
+                <p class="pub-citation"><strong>许硕</strong>, 朱波, 李伟伟, 张良宵, 朱静坤. 一种基于机器学习的饮用水加氯量优化方法: 中国, 202310670256.2 [P]. 2023-06-07.</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="patent" lang="zh-CN">
+              <span class="pub-num" aria-label="Entry 18">18</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-patent">Patent</span></div>
+                <p class="pub-citation">孙跃文, <strong>许硕</strong>, 丛鹏, 向新程. CT图像的重建方法、装置、电子设备及存储介质: 中国, 202311337610.6 [P]. 2023-10-16.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="pub-group reveal" data-group="meyer" aria-labelledby="group-meyer">
+          <div class="pub-group-head">
+            <h3 id="group-meyer">During Hefei Meyer Optoelectronic Technology INC.</h3>
+            <span class="pub-group-count" data-group-count="meyer">9</span>
+          </div>
+          <div class="pub-list">
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 20">20</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation"><strong>Shuo Xu</strong>; Jintao Fu; Yuewen Sun*; Peng Cong; Xincheng Xiang. Deep Radon Prior: A Fully Unsupervised Framework for Sparse-View CT Reconstruction. <em>Computers in Biology and Medicine</em>, 2025 May 1. <a href="https://doi.org/10.1016/j.compbiomed.2025.109853" target="_blank" rel="noopener noreferrer">doi:10.1016/j.compbiomed.2025.109853</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 21">21</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Huaxia Zhang; Shibo Jiang; Sun Yuewen; ZeHuang Zhang; <strong>Shuo Xu*</strong>. Industrial Digital Radiographic Image Denoising Based on Improved KBNet. <em>Journal of X-Ray Science and Technology</em>, 2024, 32(6): 1521–1534. <a href="https://content.iospress.com/articles/journal-of-x-ray-science-and-technology/xst240125" target="_blank" rel="noopener noreferrer">doi:10.3233/XST-240125</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 22">22</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">ShiBo Jiang; <strong>Shuo Xu</strong>; YueWen Sun; ZhiFang Wu*. Research on Meshing Method for Industrial CT Volume Data Based on Iterative Smooth Signed Distance Surface Reconstruction. <em>Journal of X-Ray Science and Technology</em>, 2025, 33(2): 340–349. <a href="https://doi.org/10.1177/08953996241306691" target="_blank" rel="noopener noreferrer">doi:10.1177/08953996241306691</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 23">23</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Jintao Fu; Peng Cong; <strong>Shuo Xu</strong>; Jiahao Chang; Ximing Liu; Yuewen Sun*. Neural Architecture Search with Deep Radon Prior for Sparse-View CT Image Reconstruction. <em>Med Phys</em>, 2025 Feb 10. <a href="https://aapm.onlinelibrary.wiley.com/doi/abs/10.1002/mp.17685" target="_blank" rel="noopener noreferrer">doi:10.1002/mp.17685</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 24">24</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Chang, Jiahao, Huaxia Zhang, Shibo Jiang, Zhifang Wu, and <strong>Shuo Xu*</strong>. Studies and Rejection of Intercrystal Crosstalk on FPGA in a High-Energy Photon-Counting System. <em>Applied Sciences</em>, 2025, 15(11): 6050. <a href="https://www.mdpi.com/2076-3417/15/11/6050" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/app15116050</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 25">25</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Jiahao Chang; <strong>Shuo Xu</strong>; Zirou Jiang; YueWen Sun*. The Deep Radon Prior-Based Stationary CT Image Reconstruction Algorithm for Two-Phase Flow Inspection. <em>Journal of X-Ray Science and Technology</em>, 2025, 33(4): 726–741. <a href="https://journals.sagepub.com/doi/abs/10.1177/08953996251322078" target="_blank" rel="noopener noreferrer">doi:10.1177/08953996251322078</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 26">26</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Zirou Jiang; <strong>Shuo Xu (co-author)</strong>; Jiahao Chang; Jichen Miao; Yuewen Sun. Mathematical Modeling and Connectivity-Enhanced Segmentation of Void Fraction in Two-Phase Flow CT Images. <em>Annals of Nuclear Energy</em>, 2025, 224: 111693. <a href="https://doi.org/10.1016/j.anucene.2025.111693" target="_blank" rel="noopener noreferrer">doi:10.1016/j.anucene.2025.111693</a></p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 27">27</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Jiahao Chang; <strong>Shuo Xu</strong>; Jintao Fu; Zhentao Wang; Zhifang Wu. UA-DIP: Unsupervised Image Deblurring via ADMM and Deep Image Prior. <em>Scientific Reports</em> (accepted).</p>
+              </div>
+            </article>
+
+            <article class="pub-card" data-type="article">
+              <span class="pub-num" aria-label="Entry 28">28</span>
+              <div class="pub-body">
+                <div class="pub-tags"><span class="pub-tag tag-article">Article</span></div>
+                <p class="pub-citation">Jiahao Chang; <strong>Shuo Xu (co-author)</strong>; Jintao Fu; Zirou Jiang; Zhentao Wang; Xincheng Xiang; Peng Cong; Yuewen Sun*. An Unsupervised Sparse-View CT Reconstruction Framework Using Combination of Iterative Deep Image Prior and ADMM. <em>Medical Physics</em>, 2025, 52(7): e17933. <a href="https://doi.org/10.1002/mp.17933" target="_blank" rel="noopener noreferrer">doi:10.1002/mp.17933</a></p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">05 / Links &amp; Contact</p>
+          <h2>Elsewhere &amp; Contact</h2>
+        </div>
+        <div class="link-grid reveal">
+          <a class="link-card glass" href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=bNgS5LIAAAAJ" target="_blank" rel="noopener noreferrer">
+            <span class="link-mark" aria-hidden="true">GS</span>
+            <span class="link-copy"><strong>Google Scholar</strong><span>Shuo Xu</span></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="link-card glass" href="https://www.researchgate.net/profile/Shuo-Xu-21" target="_blank" rel="noopener noreferrer">
+            <span class="link-mark" aria-hidden="true">RG</span>
+            <span class="link-copy"><strong>ResearchGate</strong><span>Shuo Xu</span></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="link-card glass" href="https://orcid.org/0009-0001-2827-3858" target="_blank" rel="noopener noreferrer">
+            <span class="link-mark" aria-hidden="true">iD</span>
+            <span class="link-copy"><strong>ORCID</strong><span>0009-0001-2827-3858</span></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="link-card glass" href="https://github.com/xushuo0629" target="_blank" rel="noopener noreferrer">
+            <span class="link-mark" aria-hidden="true">GH</span>
+            <span class="link-copy"><strong>GitHub</strong><span>xushuo0629</span></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="link-card glass" href="https://www.linkedin.cn/incareer/in/%E7%A1%95-%E8%AE%B8-5493811ba?originalSubdomain=cn" target="_blank" rel="noopener noreferrer">
+            <span class="link-mark" aria-hidden="true">in</span>
+            <span class="link-copy"><strong>InCareer</strong><span>Shuo Xu</span></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="link-card glass" href="mailto:xu-s19@tsinghua.org.cn">
+            <span class="link-mark" aria-hidden="true">@</span>
+            <span class="link-copy"><strong>Email</strong><span>xu-s19@tsinghua.org.cn</span></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Copyright © 2019–2029 Shuo Xu.</p>
+      <a class="footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
