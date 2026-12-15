@@ -1505,10 +1505,231 @@ main,
 /* Contact links ----------------------------------------------------------- */
 
 #contact {
+  position: relative;
+  overflow: clip;
   border-top: 1px solid var(--hairline);
-  background-color: var(--subtle);
-  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background: var(--subtle);
+}
+
+#contact > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.contact-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-bottom: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.contact-head {
+  max-width: 640px;
+  margin-bottom: 0;
+}
+
+.contact-head h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.3rem, 4.4vw, 3.75rem);
+  line-height: 1.06;
+}
+
+.contact-title-line {
+  display: block;
+}
+
+.contact-title-accent {
+  color: var(--accent);
+}
+
+.contact-head .section-subtitle {
+  max-width: 50ch;
+}
+
+.contact-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: clamp(0px, 1vw, 16px);
+}
+
+.contact-arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(116px, 10.5vw, 160px);
+  height: clamp(116px, 10.5vw, 160px);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: 0 14px 30px -16px rgba(25, 29, 37, 0.34), inset 0 1px rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  translate: calc(var(--pointer-x, 0) * 10px) calc(var(--pointer-y, 0) * 8px);
+  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease, translate 0.38s cubic-bezier(0.22, 1.4, 0.4, 1), scale 0.16s var(--ease);
+}
+
+[data-theme="dark"] .contact-arrow {
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.8), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.contact-arrow[data-pointer-active] {
+  transition-duration: 0.24s, 0.24s, 0.24s, 0.24s, 0.14s, 0.16s;
+}
+
+.contact-arrow:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 18px 38px -12px color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.contact-arrow:active {
+  scale: 0.96;
+}
+
+.contact-arrow__orbit {
+  position: absolute;
+  inset: -11px;
+  width: calc(100% + 22px);
+  height: calc(100% + 22px);
+  max-width: none;
+  color: var(--accent);
+  pointer-events: none;
+  transform: rotate(var(--compass-angle, -90deg));
+  transition: transform 0.32s var(--ease), color 0.24s ease;
+}
+
+.contact-arrow__orbit circle {
+  stroke: currentColor;
+  stroke-width: 0.8px;
+  stroke-dasharray: 78 22;
+  stroke-dashoffset: 0;
+  opacity: 0.62;
+  transition: stroke-dashoffset 0.9s var(--ease) 0.1s, opacity 0.48s ease;
+}
+
+.contact-arrow:is(:hover, :focus-visible) .contact-arrow__orbit circle {
+  opacity: 0.9;
+  stroke-dashoffset: -12;
+}
+
+.contact-arrow__satellite {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-arrow__satellite::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.contact-arrow__pulse {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-arrow__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contact-glyph {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  transform-origin: 50%;
+  transition: opacity 0.28s ease, transform 0.36s var(--ease);
+}
+
+.contact-glyph--mail {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.contact-glyph--plane {
+  opacity: 0;
+  transform: translate(-18%, 18%) scale(0.76) rotate(-10deg);
+}
+
+.contact-glyph--trail {
+  opacity: 0;
+  transform: translate(-10%, 10%) scale(0.9);
+}
+
+.contact-arrow[data-engaged="true"] .contact-glyph--mail {
+  opacity: 0;
+  transform: scale(0.74) rotate(-8deg);
+}
+
+.contact-arrow[data-engaged="true"] .contact-glyph--plane {
+  opacity: 1;
+  transform: translate(0) scale(1) rotate(0);
+}
+
+.contact-cta-meta {
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  text-align: center;
+}
+
+.contact-cta-label {
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-email {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .link-grid {
@@ -1701,6 +1922,22 @@ main,
   .link-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .contact-hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.8rem;
+  }
+
+  .contact-cta {
+    align-items: flex-start;
+    padding-inline: 0;
+  }
+
+  .contact-cta-meta {
+    justify-items: start;
+    text-align: left;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1878,6 +2115,35 @@ main,
     justify-content: center;
     text-align: center;
   }
+
+  .contact-arrow {
+    width: 112px;
+    height: 112px;
+  }
+
+  .contact-hero {
+    gap: 1.6rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact-arrow {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-arrow:is(:hover, :focus-visible) .contact-glyph--mail {
+    opacity: 0;
+    transform: scale(0.74) rotate(-8deg);
+  }
+
+  .contact-arrow:is(:hover, :focus-visible) .contact-glyph--plane {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Reduced motion ---------------------------------------------------------- */
@@ -1913,10 +2179,43 @@ main,
   .portrait-card {
     transition: none;
   }
+
+  .contact-arrow {
+    translate: none !important;
+  }
+
+  .contact-arrow__orbit {
+    transform: rotate(-90deg) !important;
+    transition: none;
+  }
+
+  .contact-arrow__orbit circle {
+    transition: none;
+  }
+
+  .contact-arrow__satellite,
+  .contact-arrow__pulse,
+  .contact-glyph--trail {
+    display: none !important;
+  }
 }
 
 @media (hover: none), (pointer: coarse) {
   .cursor-glow {
+    display: none;
+  }
+
+  .contact-arrow {
+    translate: none;
+  }
+
+  .contact-arrow__orbit {
+    transform: rotate(-90deg);
+  }
+
+  .contact-arrow__satellite,
+  .contact-arrow__pulse,
+  .contact-glyph--trail {
     display: none;
   }
 }
