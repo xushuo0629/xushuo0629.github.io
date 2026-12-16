@@ -1093,10 +1093,12 @@ main,
 
 .research-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   padding: 1.5rem 1.45rem 1.6rem;
   border-radius: var(--radius-lg);
-  transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s ease;
+  transition: translate 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s ease;
 }
 
 .research-card::before {
@@ -1110,14 +1112,18 @@ main,
   transition: transform 0.35s var(--ease);
 }
 
-.research-card:hover {
-  transform: translateY(-3px);
+.research-card:is(:hover, [data-active]) {
+  translate: 0 -3px;
   border-color: var(--border-strong);
   box-shadow: var(--shadow-lift);
 }
 
-.research-card:hover::before {
+.research-card:is(:hover, [data-active])::before {
   transform: scaleX(1);
+}
+
+.research-card:focus-visible {
+  border-radius: var(--radius-lg);
 }
 
 .research-top {
@@ -1125,7 +1131,7 @@ main,
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.95rem;
 }
 
 .research-icon {
@@ -1159,6 +1165,440 @@ main,
   color: var(--ink-secondary);
   font-size: 0.95rem;
   line-height: 1.7;
+}
+
+/* Research figures --------------------------------------------------------- */
+
+.research-figure {
+  margin: 0 0 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot-soft) 0.65px, transparent 0.75px);
+  background-size: 10px 10px;
+  transition: border-color 0.25s ease;
+}
+
+.research-card:is(:hover, [data-active]) .research-figure {
+  border-color: var(--border-strong);
+}
+
+.research-figure__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0.42rem 0.6rem;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.research-figure__bar > span:first-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.research-figure__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.research-led {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-tertiary);
+  opacity: 0.45;
+  transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.research-card[data-active] .research-led {
+  background: var(--accent);
+  opacity: 1;
+  animation: research-led 2.2s ease-in-out infinite;
+}
+
+@keyframes research-led {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.research-plot {
+  display: block;
+  width: 100%;
+  height: clamp(128px, 10.8vw, 160px);
+  color: var(--ink-secondary);
+}
+
+.research-plot text {
+  font-family: var(--font-mono);
+  font-size: 7.6px;
+  letter-spacing: 0.06em;
+  fill: var(--ink-tertiary);
+}
+
+.svg-surface { fill: var(--surface); }
+.svg-bg { fill: var(--bg); }
+.svg-soft { fill: var(--accent-soft); }
+.svg-hairline { stroke: var(--hairline); }
+.svg-line { stroke: var(--ink-tertiary); }
+.svg-ink { stroke: var(--ink-secondary); }
+.svg-accent { stroke: var(--accent); }
+.svg-accent-fill { fill: var(--accent); }
+.svg-tertiary-fill { fill: var(--ink-tertiary); }
+
+/* 01 · Projection → sinogram → slice */
+
+.rx-orbit {
+  fill: none;
+  stroke: var(--ink-tertiary);
+  stroke-width: 1;
+  stroke-dasharray: 1.8 5;
+  opacity: 0.5;
+}
+
+.rx-arrow {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.65;
+}
+
+.rx-rotor {
+  transform-box: view-box;
+  transform-origin: 57px 66px;
+  transform: rotate(-28deg);
+  animation: rx-spin 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .rx-rotor {
+  animation-play-state: running;
+}
+
+@keyframes rx-spin {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(332deg); }
+}
+
+.rx-beam {
+  fill: var(--accent);
+  opacity: 0.15;
+  animation: rx-beam 2.4s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .rx-beam {
+  animation-play-state: running;
+}
+
+@keyframes rx-beam {
+  0%, 100% { opacity: 0.11; }
+  50% { opacity: 0.22; }
+}
+
+.rx-source-halo {
+  fill: var(--accent);
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rx-source 2.2s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .rx-source-halo {
+  animation-play-state: running;
+}
+
+@keyframes rx-source {
+  0%, 100% { transform: scale(0.78); opacity: 0.12; }
+  50% { transform: scale(1.35); opacity: 0.26; }
+}
+
+.rx-source {
+  fill: var(--accent);
+}
+
+.rx-detector {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.rx-sino-trace {
+  fill: none;
+  stroke-width: 1.05;
+  opacity: 0.55;
+}
+
+.rx-sino-trace--flow {
+  stroke-width: 1.45;
+  stroke-dasharray: 9 7;
+  opacity: 0.95;
+  animation: rx-trace 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .rx-sino-trace--flow {
+  animation-play-state: running;
+}
+
+@keyframes rx-trace {
+  to { stroke-dashoffset: -32; }
+}
+
+.rx-sino-scan,
+.rx-scan {
+  opacity: 0;
+}
+
+.research-card[data-active] .rx-sino-scan {
+  opacity: 1;
+  animation: rx-sino-y 2.6s linear infinite;
+}
+
+.research-card[data-active] .rx-scan {
+  opacity: 1;
+  animation: rx-slice-y 2.8s linear infinite;
+}
+
+@keyframes rx-sino-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(62px); }
+}
+
+@keyframes rx-slice-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(54px); }
+}
+
+.rx-crop {
+  fill: none;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+/* 02 · Radiation field → inverse source lock */
+
+.rf-contour {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rf-breathe 3.4s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.rf-contour--2 { animation-delay: 0.45s; }
+.rf-contour--3 { animation-delay: 0.9s; }
+
+.research-card[data-active] .rf-contour {
+  animation-play-state: running;
+}
+
+@keyframes rf-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+.rf-orbit {
+  transform-box: view-box;
+  transform-origin: 186px 64px;
+  animation: rf-orbit 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .rf-orbit {
+  animation-play-state: running;
+}
+
+@keyframes rf-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.rf-ray {
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  stroke-dasharray: 2.5 5.5;
+  opacity: 0.5;
+  animation: rf-ray 1s linear infinite;
+  animation-play-state: paused;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+.research-card[data-active] .rf-ray {
+  animation-play-state: running;
+}
+
+@keyframes rf-ray {
+  to { stroke-dashoffset: -16; }
+}
+
+.rf-sensor__dot {
+  opacity: 0.5;
+  animation: rf-sensor 2.2s ease-in-out infinite;
+  animation-play-state: paused;
+  animation-delay: calc(var(--i) * 0.28s);
+}
+
+.research-card[data-active] .rf-sensor__dot {
+  animation-play-state: running;
+}
+
+@keyframes rf-sensor {
+  0%, 100% { opacity: 0.35; }
+  16% { opacity: 1; }
+  36% { opacity: 0.35; }
+}
+
+.rf-lock {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rf-lock 3.6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .rf-lock {
+  animation-play-state: running;
+}
+
+@keyframes rf-lock {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.68; transform: scale(0.97); }
+}
+
+.rf-glow {
+  fill: var(--accent);
+  opacity: 0.14;
+}
+
+.rf-core {
+  stroke: var(--bg);
+  stroke-width: 1.2;
+}
+
+.rf-ripple {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.research-card[data-active] .rf-ripple {
+  animation: rf-ripple 2.6s ease-out infinite;
+}
+
+.research-card[data-active] .rf-ripple--b {
+  animation-delay: 1.3s;
+}
+
+@keyframes rf-ripple {
+  0% { transform: scale(0.55); opacity: 0.5; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* 03 · Noisy input → U-Net → clean segmentation */
+
+.ml-in__cell--n { fill: var(--ink-tertiary); opacity: 0.26; }
+.ml-in__cell--N { fill: var(--ink-secondary); opacity: 0.4; }
+.ml-in__cell--A { fill: var(--accent); opacity: 0.55; }
+
+.ml-out__cell {
+  opacity: 0.46;
+  transition: opacity 0.45s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.ml-cell--d { fill: var(--ink-secondary); }
+.ml-cell--a { fill: var(--accent); }
+
+.research-card[data-active] .ml-out__cell {
+  opacity: 1;
+}
+
+.ml-noise rect {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+
+.research-card[data-active] .ml-noise {
+  animation: ml-jitter 0.8s steps(2) infinite;
+}
+
+@keyframes ml-jitter {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(0.9px, -0.6px); }
+  50% { transform: translate(-0.7px, 0.8px); }
+  75% { transform: translate(0.5px, 0.4px); }
+  100% { transform: translate(0, 0); }
+}
+
+.ml-flow {
+  animation: ml-flow 1.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.ml-skip__flow {
+  animation: ml-skip-flow 2.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.research-card[data-active] .ml-flow,
+.research-card[data-active] .ml-skip__flow {
+  animation-play-state: running;
+}
+
+@keyframes ml-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes ml-skip-flow {
+  to { stroke-dashoffset: -17; }
+}
+
+.ml-node__core {
+  opacity: 0.5;
+  animation: ml-node 1.8s ease-in-out infinite;
+  animation-play-state: paused;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+
+.research-card[data-active] .ml-node__core {
+  animation-play-state: running;
+}
+
+@keyframes ml-node {
+  0%, 100% { opacity: 0.38; }
+  20% { opacity: 1; }
+  45% { opacity: 0.38; }
+}
+
+.ml-scan {
+  opacity: 0;
+}
+
+.research-card[data-active] .ml-scan {
+  opacity: 1;
+  animation: ml-scan-y 2.2s linear infinite;
+}
+
+@keyframes ml-scan-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(41px); }
 }
 
 /* Timeline ---------------------------------------------------------------- */
@@ -1859,6 +2299,15 @@ main,
 
 /* Responsive -------------------------------------------------------------- */
 
+@media (max-width: 1040px) {
+  .research-figure__bar {
+    gap: 5px;
+    padding: 0.4rem 0.46rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+}
+
 @media (max-width: 1100px) {
   .nav-links a {
     gap: 0;
@@ -2125,6 +2574,15 @@ main,
     gap: 1.6rem;
     margin-bottom: 2rem;
   }
+
+  .research-card {
+    padding: 1.3rem 1.2rem 1.4rem;
+  }
+
+  .research-figure__bar {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.54rem;
+  }
 }
 
 @media (max-width: 380px) {
@@ -2197,6 +2655,41 @@ main,
   .contact-arrow__pulse,
   .contact-glyph--trail {
     display: none !important;
+  }
+
+  .research-card {
+    transform: none !important;
+    translate: none !important;
+  }
+
+  .research-plot,
+  .research-plot * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .research-led {
+    animation: none !important;
+  }
+
+  .rx-sino-scan,
+  .rx-scan,
+  .rf-ripple,
+  .ml-scan {
+    display: none !important;
+  }
+
+  .rx-rotor {
+    transform: rotate(-28deg) !important;
+  }
+
+  .rf-lock {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ml-out__cell {
+    opacity: 1 !important;
   }
 }
 

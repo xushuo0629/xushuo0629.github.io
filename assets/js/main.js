@@ -146,6 +146,131 @@
   }
 
   /* ------------------------------------------------------------------------
+     Research interests — animated figure previews
+     ------------------------------------------------------------------------ */
+
+  function initResearchVisuals() {
+    const grid = $('.research-grid');
+    if (!grid) return;
+    const cards = $$('[data-research-card]', grid);
+    if (!cards.length) return;
+
+    const stackedQuery = window.matchMedia('(max-width: 900px)');
+    let hoverCard = null;
+    let focusCard = null;
+    let tapCard = null;
+    let visible = false;
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      let active = null;
+
+      if (!prefersReduced && visible && !document.hidden) {
+        const viewport = window.innerHeight;
+        const candidates = cards
+          .map((card) => ({ card, rect: card.getBoundingClientRect() }))
+          .filter(({ rect }) => rect.bottom > 140 && rect.top < viewport * 0.88);
+
+        const pinned = [hoverCard, focusCard, tapCard].find(
+          (card) => card && candidates.some((item) => item.card === card)
+        );
+        active = pinned || null;
+
+        if (!active && candidates.length) {
+          if (stackedQuery.matches) {
+            active = candidates
+              .slice()
+              .sort((a, b) =>
+                Math.abs(a.rect.top + a.rect.height / 2 - viewport * 0.52) -
+                Math.abs(b.rect.top + b.rect.height / 2 - viewport * 0.52)
+              )[0].card;
+          } else {
+            const rect = grid.getBoundingClientRect();
+            const progress = (viewport * 0.76 - rect.top) / Math.min(rect.height, viewport * 0.76);
+            const index = clamp(Math.floor(progress * cards.length), 0, cards.length - 1);
+            active = cards[index];
+          }
+        }
+      }
+
+      cards.forEach((card) => {
+        card.toggleAttribute('data-active', card === active);
+      });
+    };
+
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('pointerenter', (event) => {
+        if (!finePointerQuery.matches || event.pointerType === 'touch') return;
+        hoverCard = card;
+        schedule();
+      });
+      card.addEventListener('pointerleave', () => {
+        if (hoverCard === card) hoverCard = null;
+        schedule();
+      });
+      card.addEventListener('click', () => {
+        tapCard = card;
+        schedule();
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        tapCard = card;
+        schedule();
+      });
+      card.addEventListener('focusin', () => {
+        focusCard = card;
+        schedule();
+      });
+      card.addEventListener('focusout', (event) => {
+        if (focusCard === card && !card.contains(event.relatedTarget)) focusCard = null;
+        schedule();
+      });
+    });
+
+    doc.addEventListener('pointerdown', (event) => {
+      if (tapCard && !grid.contains(event.target)) {
+        tapCard = null;
+        schedule();
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (!visible) {
+          hoverCard = null;
+          focusCard = null;
+          tapCard = null;
+        }
+        schedule();
+      }, { threshold: 0 });
+      observer.observe(grid);
+    } else {
+      visible = true;
+      schedule();
+    }
+
+    window.addEventListener('scroll', () => {
+      if (visible) schedule();
+    }, { passive: true });
+    window.addEventListener('resize', schedule);
+    finePointerQuery.addEventListener?.('change', () => {
+      hoverCard = null;
+      schedule();
+    });
+    motionQuery.addEventListener?.('change', schedule);
+    doc.addEventListener('visibilitychange', schedule);
+  }
+
+  initResearchVisuals();
+
+  /* ------------------------------------------------------------------------
      Publication filters
      ------------------------------------------------------------------------ */
 

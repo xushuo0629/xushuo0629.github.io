@@ -185,7 +185,7 @@
           <p class="section-subtitle">Three connected threads across physics, imaging, and learning.</p>
         </div>
         <div class="research-grid">
-          <article class="research-card glass reveal">
+          <article class="research-card glass reveal" data-research-card tabindex="0">
             <div class="research-top">
               <div class="research-icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -196,10 +196,68 @@
               </div>
               <span class="research-index" aria-hidden="true">01</span>
             </div>
+            <div class="research-figure" aria-hidden="true">
+              <div class="research-figure__bar">
+                <span>FIG. 01</span>
+                <span class="research-figure__meta"><span class="research-led"></span>PROJ → SINO → SLICE</span>
+              </div>
+              <svg class="research-plot rx-plot" viewBox="0 0 340 140" preserveAspectRatio="xMidYMid meet" focusable="false">
+                <defs>
+                  <clipPath id="rxSinoClip"><rect x="125" y="29" width="86" height="74" rx="3"/></clipPath>
+                  <clipPath id="rxSliceClip"><rect x="250" y="30" width="64" height="64" rx="4"/></clipPath>
+                  <pattern id="rxGrid" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <path class="svg-hairline" d="M7 0H0V7" fill="none" stroke-width="0.6"/>
+                  </pattern>
+                </defs>
+                <circle class="rx-orbit" cx="57" cy="66" r="37"/>
+                <g class="rx-phantom">
+                  <ellipse class="svg-surface svg-ink" cx="57" cy="66" rx="15" ry="18" stroke-width="1.2"/>
+                  <ellipse class="svg-soft svg-accent" cx="51.5" cy="62" rx="4.4" ry="6.8" stroke-width="0.9"/>
+                  <circle class="svg-soft svg-accent" cx="62" cy="70" r="4.1" stroke-width="0.9"/>
+                  <circle class="svg-tertiary-fill" cx="57" cy="77" r="1.8" opacity="0.55"/>
+                </g>
+                <g class="rx-rotor">
+                  <path class="rx-beam" d="M57 30 L31.5 91.5 A36 36 0 0 0 82.5 91.5 Z"/>
+                  <circle class="rx-source-halo" cx="57" cy="30" r="5.2"/>
+                  <circle class="rx-source" cx="57" cy="30" r="2.8"/>
+                  <path class="rx-detector" d="M31.5 91.5 A36 36 0 0 0 82.5 91.5"/>
+                </g>
+                <path class="rx-arrow svg-line" d="M104 66h7m-3-2.6 3 2.6-3 2.6"/>
+                <rect class="svg-surface svg-hairline" x="119" y="23" width="98" height="86" rx="7" stroke-width="1"/>
+                <g clip-path="url(#rxSinoClip)">
+                  <rect class="svg-bg" x="125" y="29" width="86" height="74"/>
+                  <path class="rx-sino-axes svg-line" d="M125 44h86M125 66h86M125 88h86M146 29v74M168 29v74M190 29v74" opacity="0.18"/>
+                  <path class="rx-sino-trace svg-line" fill="none" d="M125.0 58.0 L128.9 60.8 L132.8 63.4 L136.7 65.6 L140.6 67.1 L144.5 67.9 L148.5 67.9 L152.4 67.1 L156.3 65.6 L160.2 63.4 L164.1 60.8 L168.0 58.0 L171.9 55.2 L175.8 52.6 L179.7 50.4 L183.6 48.9 L187.5 48.1 L191.5 48.1 L195.4 48.9 L199.3 50.4 L203.2 52.6 L207.1 55.2 L211.0 58.0"/>
+                  <path class="rx-sino-trace svg-line" fill="none" d="M125.0 82.5 L128.9 79.9 L132.8 76.7 L136.7 73.1 L140.6 69.4 L144.5 65.9 L148.5 62.9 L152.4 60.7 L156.3 59.3 L160.2 59.0 L164.1 59.8 L168.0 61.5 L171.9 64.1 L175.8 67.3 L179.7 70.9 L183.6 74.6 L187.5 78.1 L191.5 81.1 L195.4 83.3 L199.3 84.7 L203.2 85.0 L207.1 84.2 L211.0 82.5"/>
+                  <path class="rx-sino-trace rx-sino-trace--flow svg-accent" fill="none" d="M125.0 48.9 L128.9 46.8 L132.8 46.0 L136.7 46.5 L140.6 48.2 L144.5 51.0 L148.5 54.8 L152.4 59.1 L156.3 63.6 L160.2 68.0 L164.1 72.0 L168.0 75.1 L171.9 77.2 L175.8 78.0 L179.7 77.5 L183.6 75.8 L187.5 73.0 L191.5 69.2 L195.4 64.9 L199.3 60.4 L203.2 56.0 L207.1 52.0 L211.0 48.9"/>
+                  <g class="rx-sino-scan">
+                    <rect class="svg-accent-fill" x="125" y="29" width="86" height="11" opacity="0.14"/>
+                    <line class="svg-accent" x1="125" y1="40" x2="211" y2="40" stroke-width="1.2"/>
+                  </g>
+                </g>
+                <path class="rx-arrow svg-line" d="M222 66h7m-3-2.6 3 2.6-3 2.6"/>
+                <rect class="svg-bg svg-ink" x="246" y="26" width="72" height="72" rx="6" stroke-width="1"/>
+                <g clip-path="url(#rxSliceClip)">
+                  <rect x="250" y="30" width="64" height="64" fill="url(#rxGrid)"/>
+                  <ellipse class="svg-surface svg-ink" cx="282" cy="62" rx="20" ry="23" stroke-width="1.3"/>
+                  <ellipse class="svg-soft svg-accent" cx="275" cy="58" rx="5" ry="8.5" stroke-width="1"/>
+                  <circle class="svg-soft svg-accent" cx="291" cy="69" r="5.4" stroke-width="1"/>
+                  <path class="svg-line" d="M277 79q6 4 13-1" fill="none" stroke-width="1" opacity="0.5"/>
+                  <g class="rx-scan">
+                    <rect class="svg-accent-fill" x="250" y="30" width="64" height="10" opacity="0.16"/>
+                    <line class="svg-accent" x1="250" y1="40" x2="314" y2="40" stroke-width="1.2"/>
+                  </g>
+                </g>
+                <path class="rx-crop svg-line" d="M241 30v-9h9M314 21h9v9M241 94v9h9M314 103h9v-9" fill="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="57" y="132" text-anchor="middle">SCAN</text>
+                <text x="168" y="132" text-anchor="middle">SINOGRAM</text>
+                <text x="282" y="132" text-anchor="middle">SLICE</text>
+              </svg>
+            </div>
             <h3>X-ray Imaging &amp; Reconstruction</h3>
             <p>X-ray imaging, radiography, and image reconstruction.</p>
           </article>
-          <article class="research-card glass reveal">
+          <article class="research-card glass reveal" data-research-card tabindex="0">
             <div class="research-top">
               <div class="research-icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -211,10 +269,69 @@
               </div>
               <span class="research-index" aria-hidden="true">02</span>
             </div>
+            <div class="research-figure" aria-hidden="true">
+              <div class="research-figure__bar">
+                <span>FIG. 02</span>
+                <span class="research-figure__meta"><span class="research-led"></span>FLUX → INVERSION</span>
+              </div>
+              <svg class="research-plot rf-plot" viewBox="0 0 340 140" preserveAspectRatio="xMidYMid meet" focusable="false">
+                <defs>
+                  <clipPath id="rfClip"><rect x="13" y="15" width="314" height="106" rx="9"/></clipPath>
+                </defs>
+                <rect class="svg-hairline" x="12" y="14" width="316" height="108" rx="10" fill="none" stroke-width="1"/>
+                <g clip-path="url(#rfClip)">
+                  <g transform="rotate(-16 186 64)" fill="none">
+                    <ellipse class="rf-contour rf-contour--1 svg-accent" cx="186" cy="64" rx="34" ry="22" stroke-width="1"/>
+                    <ellipse class="rf-contour rf-contour--2 svg-line" cx="186" cy="64" rx="58" ry="36" stroke-width="1" opacity="0.42"/>
+                    <ellipse class="rf-contour rf-contour--3 svg-line" cx="186" cy="64" rx="82" ry="49" stroke-width="1" opacity="0.24"/>
+                  </g>
+                  <circle class="rf-orbit svg-accent" cx="186" cy="64" r="31" fill="none" stroke-width="1" stroke-dasharray="2 6" opacity="0.42"/>
+                  <g class="rf-rays" fill="none">
+                    <line class="rf-ray" style="--i:0" x1="80" y1="26" x2="186" y2="64"/>
+                    <line class="rf-ray" style="--i:1" x1="250" y1="26" x2="186" y2="64"/>
+                    <line class="rf-ray" style="--i:2" x1="306" y1="66" x2="186" y2="64"/>
+                    <line class="rf-ray" style="--i:3" x1="238" y1="106" x2="186" y2="64"/>
+                    <line class="rf-ray" style="--i:4" x1="86" y1="106" x2="186" y2="64"/>
+                    <line class="rf-ray" style="--i:5" x1="26" y1="66" x2="186" y2="64"/>
+                  </g>
+                  <circle class="rf-ripple svg-accent" cx="186" cy="64" r="11" fill="none" stroke-width="1.2"/>
+                  <circle class="rf-ripple rf-ripple--b svg-accent" cx="186" cy="64" r="11" fill="none" stroke-width="1.2"/>
+                  <path class="rf-lock svg-accent" d="M168 53v-7h7M197 46h7v7M168 75v7h7M197 82h7v-7" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle class="rf-glow" cx="186" cy="64" r="8"/>
+                  <circle class="rf-core svg-accent-fill" cx="186" cy="64" r="3.4"/>
+                  <g class="rf-sensor" style="--i:0" transform="translate(80 26)">
+                    <circle class="svg-surface svg-ink" r="4.2" stroke-width="1.1"/>
+                    <circle class="rf-sensor__dot svg-accent-fill" r="1.5"/>
+                  </g>
+                  <g class="rf-sensor" style="--i:1" transform="translate(250 26)">
+                    <circle class="svg-surface svg-ink" r="4.2" stroke-width="1.1"/>
+                    <circle class="rf-sensor__dot svg-accent-fill" r="1.5"/>
+                  </g>
+                  <g class="rf-sensor" style="--i:2" transform="translate(306 66)">
+                    <circle class="svg-surface svg-ink" r="4.2" stroke-width="1.1"/>
+                    <circle class="rf-sensor__dot svg-accent-fill" r="1.5"/>
+                  </g>
+                  <g class="rf-sensor" style="--i:3" transform="translate(238 106)">
+                    <circle class="svg-surface svg-ink" r="4.2" stroke-width="1.1"/>
+                    <circle class="rf-sensor__dot svg-accent-fill" r="1.5"/>
+                  </g>
+                  <g class="rf-sensor" style="--i:4" transform="translate(86 106)">
+                    <circle class="svg-surface svg-ink" r="4.2" stroke-width="1.1"/>
+                    <circle class="rf-sensor__dot svg-accent-fill" r="1.5"/>
+                  </g>
+                  <g class="rf-sensor" style="--i:5" transform="translate(26 66)">
+                    <circle class="svg-surface svg-ink" r="4.2" stroke-width="1.1"/>
+                    <circle class="rf-sensor__dot svg-accent-fill" r="1.5"/>
+                  </g>
+                </g>
+                <text x="16" y="133" text-anchor="start">BOUNDARY PROBES</text>
+                <text x="324" y="133" text-anchor="end">SOURCE LOCK</text>
+              </svg>
+            </div>
             <h3>Radiation Field &amp; Inverse Methods</h3>
             <p>Radiation field calculation, radiation source inversion, and inverse methods.</p>
           </article>
-          <article class="research-card glass reveal">
+          <article class="research-card glass reveal" data-research-card tabindex="0">
             <div class="research-top">
               <div class="research-icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -226,6 +343,109 @@
                 </svg>
               </div>
               <span class="research-index" aria-hidden="true">03</span>
+            </div>
+            <div class="research-figure" aria-hidden="true">
+              <div class="research-figure__bar">
+                <span>FIG. 03</span>
+                <span class="research-figure__meta"><span class="research-led"></span>NOISY → U-NET → CLEAN</span>
+              </div>
+              <svg class="research-plot ml-plot" viewBox="0 0 340 140" preserveAspectRatio="xMidYMid meet" focusable="false">
+                <defs>
+                  <pattern id="mlGridIn" x="22" y="38" width="10.5" height="10.5" patternUnits="userSpaceOnUse">
+                    <rect class="svg-hairline" x="0" y="0" width="9" height="9" rx="1.4" fill="none" stroke-width="0.8"/>
+                  </pattern>
+                  <pattern id="mlGridOut" x="267" y="38" width="10.5" height="10.5" patternUnits="userSpaceOnUse">
+                    <rect class="svg-hairline" x="0" y="0" width="9" height="9" rx="1.4" fill="none" stroke-width="0.8"/>
+                  </pattern>
+                  <clipPath id="mlOutClip"><rect x="267" y="38" width="51" height="51" rx="2"/></clipPath>
+                </defs>
+                <rect class="svg-surface svg-hairline" x="20" y="36" width="55" height="55" rx="5" stroke-width="1"/>
+                <rect class="svg-surface svg-hairline" x="265" y="36" width="55" height="55" rx="5" stroke-width="1"/>
+                <rect x="22" y="38" width="51" height="51" fill="url(#mlGridIn)"/>
+                <rect x="267" y="38" width="51" height="51" fill="url(#mlGridOut)"/>
+                <g class="ml-input">
+                  <rect class="ml-in__cell ml-in__cell--n" x="32.5" y="38.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="22.0" y="48.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="32.5" y="48.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="43.0" y="48.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="53.5" y="48.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="22.0" y="59.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="32.5" y="59.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--A" x="43.0" y="59.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="53.5" y="59.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="64.0" y="59.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="32.5" y="69.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="43.0" y="69.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="53.5" y="69.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="64.0" y="69.5" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--n" x="43.0" y="80.0" width="9" height="9" rx="1.4"/>
+                  <rect class="ml-in__cell ml-in__cell--N" x="53.5" y="80.0" width="9" height="9" rx="1.4"/>
+                </g>
+                <g class="ml-noise">
+                  <rect x="26" y="42" width="2" height="2"/>
+                  <rect x="58" y="44" width="2" height="2"/>
+                  <rect x="38" y="54" width="1.6" height="1.6"/>
+                  <rect x="66" y="66" width="2" height="2"/>
+                  <rect x="30" y="74" width="1.8" height="1.8"/>
+                  <rect x="50" y="82" width="2" height="2"/>
+                  <rect x="68" y="82" width="1.6" height="1.6"/>
+                  <rect x="30" y="62" width="1.5" height="1.5"/>
+                </g>
+                <g class="ml-output">
+                  <g clip-path="url(#mlOutClip)">
+                    <rect class="ml-out__cell ml-cell--d" x="267.0" y="59.0" width="9" height="9" rx="1.4" style="--d:24ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="277.5" y="48.5" width="9" height="9" rx="1.4" style="--d:67ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="277.5" y="59.0" width="9" height="9" rx="1.4" style="--d:79ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="277.5" y="69.5" width="9" height="9" rx="1.4" style="--d:91ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="288.0" y="38.0" width="9" height="9" rx="1.4" style="--d:110ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="288.0" y="48.5" width="9" height="9" rx="1.4" style="--d:122ms"/>
+                    <rect class="ml-out__cell ml-cell--a" x="288.0" y="59.0" width="9" height="9" rx="1.4" style="--d:134ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="288.0" y="69.5" width="9" height="9" rx="1.4" style="--d:146ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="288.0" y="80.0" width="9" height="9" rx="1.4" style="--d:158ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="298.5" y="38.0" width="9" height="9" rx="1.4" style="--d:165ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="298.5" y="48.5" width="9" height="9" rx="1.4" style="--d:177ms"/>
+                    <rect class="ml-out__cell ml-cell--a" x="298.5" y="59.0" width="9" height="9" rx="1.4" style="--d:189ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="298.5" y="69.5" width="9" height="9" rx="1.4" style="--d:201ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="298.5" y="80.0" width="9" height="9" rx="1.4" style="--d:213ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="309.0" y="48.5" width="9" height="9" rx="1.4" style="--d:232ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="309.0" y="59.0" width="9" height="9" rx="1.4" style="--d:244ms"/>
+                    <rect class="ml-out__cell ml-cell--d" x="309.0" y="69.5" width="9" height="9" rx="1.4" style="--d:256ms"/>
+                    <g class="ml-scan">
+                      <rect class="svg-accent-fill" x="267" y="38" width="51" height="9" opacity="0.16"/>
+                      <line class="svg-accent" x1="267" y1="47" x2="318" y2="47" stroke-width="1.1"/>
+                    </g>
+                  </g>
+                </g>
+                <path class="ml-skip svg-accent" d="M112 42 C131 20 209 20 228 42" fill="none" stroke-width="1.1" stroke-dasharray="2.5 4.5" opacity="0.4"/>
+                <path class="ml-skip__flow svg-accent" d="M112 42 C131 20 209 20 228 42" pathLength="100" fill="none" stroke-width="1.5" stroke-dasharray="4 13"/>
+                <path class="ml-wire svg-line" d="M75 63.5 L112 50 L138 68 L170 84 L202 68 L228 50 L265 63.5" fill="none" stroke-width="1.1" stroke-dasharray="2 3.5" opacity="0.5"/>
+                <path class="ml-flow svg-accent" d="M75 63.5 L112 50 L138 68 L170 84 L202 68 L228 50 L265 63.5" pathLength="100" fill="none" stroke-width="1.6" stroke-dasharray="5 15"/>
+                <g class="ml-nodes">
+                  <g class="ml-node" style="--i:0" transform="translate(112 50)">
+                    <rect class="svg-surface svg-ink" x="-7" y="-7" width="14" height="14" rx="3.5" stroke-width="1.1"/>
+                    <rect class="ml-node__core svg-accent-fill" x="-3" y="-3" width="6" height="6" rx="1.2"/>
+                  </g>
+                  <g class="ml-node" style="--i:1" transform="translate(138 68)">
+                    <rect class="svg-surface svg-ink" x="-7" y="-7" width="14" height="14" rx="3.5" stroke-width="1.1"/>
+                    <rect class="ml-node__core svg-accent-fill" x="-3" y="-3" width="6" height="6" rx="1.2"/>
+                  </g>
+                  <g class="ml-node" style="--i:2" transform="translate(170 84)">
+                    <rect class="svg-surface svg-ink" x="-7" y="-7" width="14" height="14" rx="3.5" stroke-width="1.1"/>
+                    <rect class="ml-node__core svg-accent-fill" x="-3" y="-3" width="6" height="6" rx="1.2"/>
+                  </g>
+                  <g class="ml-node" style="--i:3" transform="translate(202 68)">
+                    <rect class="svg-surface svg-ink" x="-7" y="-7" width="14" height="14" rx="3.5" stroke-width="1.1"/>
+                    <rect class="ml-node__core svg-accent-fill" x="-3" y="-3" width="6" height="6" rx="1.2"/>
+                  </g>
+                  <g class="ml-node" style="--i:4" transform="translate(228 50)">
+                    <rect class="svg-surface svg-ink" x="-7" y="-7" width="14" height="14" rx="3.5" stroke-width="1.1"/>
+                    <rect class="ml-node__core svg-accent-fill" x="-3" y="-3" width="6" height="6" rx="1.2"/>
+                  </g>
+                </g>
+                <text x="47.5" y="108" text-anchor="middle">NOISY</text>
+                <text x="170" y="112" text-anchor="middle">U-NET</text>
+                <text x="292.5" y="108" text-anchor="middle">SEGMENTED</text>
+              </svg>
             </div>
             <h3>Machine Learning &amp; Imaging</h3>
             <p>Machine learning, deep learning, image segmentation, and image denoising.</p>
